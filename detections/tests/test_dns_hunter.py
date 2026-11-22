@@ -29,6 +29,13 @@ class DetectionTests(unittest.TestCase):
         events = [{"ts": 100, "query": "flux.invalid", "answers": ["192.0.2.1", "192.0.2.2", "192.0.2.3"], "TTLs": [30, 30, 30]}]
         self.assertTrue(any(a["type"] == "multi_a_low_ttl" for a in detect(events)))
 
+    def test_safe_example_generates_three_expected_alerts(self):
+        fixture = Path(__file__).resolve().parents[1] / "examples" / "synthetic_dns.log.jsonl"
+        alerts = detect(parse_logs(fixture))
+        self.assertEqual(sorted(alert["type"] for alert in alerts), [
+            "long_dns_label", "multi_a_low_ttl", "nxdomain_burst"
+        ])
+
     def test_json_line_input(self):
         record = {"ts": "100", "query": "test.invalid", "rcode_name": "NXDOMAIN"}
         with tempfile.TemporaryDirectory() as directory:

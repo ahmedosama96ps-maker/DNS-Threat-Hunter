@@ -1,0 +1,14 @@
+{"ts":100,"id.orig_h":"192.0.2.10","query":"dga0.invalid","rcode_name":"NXDOMAIN"}
+{"ts":101,"id.orig_h":"192.0.2.10","query":"dga1.invalid","rcode_name":"NXDOMAIN"}
+{"ts":102,"id.orig_h":"192.0.2.10","query":"dga2.invalid","rcode_name":"NXDOMAIN"}
+{"ts":103,"id.orig_h":"192.0.2.10","query":"dga3.invalid","rcode_name":"NXDOMAIN"}
+{"ts":104,"id.orig_h":"192.0.2.10","query":"dga4.invalid","rcode_name":"NXDOMAIN"}
+{"ts":105,"id.orig_h":"192.0.2.10","query":"dga5.invalid","rcode_name":"NXDOMAIN"}
+{"ts":106,"id.orig_h":"192.0.2.10","query":"dga6.invalid","rcode_name":"NXDOMAIN"}
+{"ts":107,"id.orig_h":"192.0.2.10","query":"dga7.invalid","rcode_name":"NXDOMAIN"}
+{"ts":108,"id.orig_h":"192.0.2.10","query":"dga8.invalid","rcode_name":"NXDOMAIN"}
+{"ts":109,"id.orig_h":"192.0.2.10","query":"dga9.invalid","rcode_name":"NXDOMAIN"}
+{"ts":110,"id.orig_h":"192.0.2.10","query":"dga10.invalid","rcode_name":"NXDOMAIN"}
+{"ts":111,"id.orig_h":"192.0.2.10","query":"dga11.invalid","rcode_name":"NXDOMAIN"}
+{"ts":113,"id.orig_h":"192.0.2.11","query":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.tunnel.invalid","rcode_name":"NOERROR"}
+{"ts":114,"id.orig_h":"192.0.2.12","query":"flux.invalid","answers":["192.0.2.1","192.0.2.2","192.0.2.3"],"TTLs":[30,30,30]}

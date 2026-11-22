@@ -24,3 +24,13 @@ The script accepts Zeek TSV logs with `#fields` headers or Zeek JSON lines. It p
 **Important:** The script does not calculate entropy, prove exfiltration, verify domain ownership, correlate domains to threat intelligence, or prove malicious fast flux. Alerts are triage leads only. Zeek `TTLs` may be missing; in that case a fast-flux-like alert cannot fire based on low TTL. Distinct NXDOMAIN queries across fixed windows may be split at window boundaries. Analysts should corroborate with packet captures, domain history, application activity and broader context.
 
 The script deliberately excludes automatic blocking or public-IP attribution. The tests use synthetic reserved domains and documentation-range IPs.
+
+## Included safe test data
+
+A synthetic Zeek-style JSON-lines fixture is stored at `detections/examples/synthetic_dns.log.jsonl`. The domains use the reserved `.invalid` TLD and IPv4 documentation addresses; this file contains **no live traffic or PCAP data**. From the repository root:
+
+```bash
+python3 detections/dns_hunter.py detections/examples/synthetic_dns.log.jsonl
+```
+
+Expected: `alert_count` is **3** (one `nxdomain_burst`, one `long_dns_label`, and one `multi_a_low_ttl`). Detection labels are **heuristics**, not malware-family attribution or evidence of real DNS exfiltration. Use your own Zeek logs for an independent investigation.
