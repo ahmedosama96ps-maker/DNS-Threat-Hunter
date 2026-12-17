@@ -1,6 +1,6 @@
 # Reproducible heuristic DNS hunting
 
-This repository documents a VMware-based lab, with Wireshark and Zeek evidence. A small **standard-library-only Python** triage script has now been added at `detections/dns_hunter.py`. This addition does not retroactively claim these alerts were used during the original investigation.
+This repository documents a VMware-based lab, with Wireshark and Zeek evidence. `detections/dns_hunter.py` is a small **standard-library-only Python** triage script. It was written after the lab investigation, so its alerts were not part of the original evidence.
 
 ## Run against your own Zeek logs
 

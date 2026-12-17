@@ -5,7 +5,7 @@
 **Author:** Ahmed Osama  
 **Project Type:** Blue Team / SOC / DNS Threat Hunting  
 **Environment:** Isolated VMware Lab  
-**Status:** In Progress
+**Status:** Detection and analysis complete; containment and recovery not yet demonstrated
 
 ---
 
@@ -37,6 +37,7 @@ The project follows a practical SOC-style workflow:
 - [DNS Tunneling Analysis](#dns-tunneling-analysis)
 - [Fast-Flux Analysis](#fast-flux-analysis)
 - [Detection Summary](#detection-summary)
+- [Detection Script](#detection-script)
 - [Incident Response Perspective](#incident-response-perspective)
 - [Security and Ethics](#security-and-ethics)
 - [Repository Structure](#repository-structure)
@@ -320,6 +321,27 @@ The project demonstrates how DNS behavior can be analyzed using packet-level ins
 
 ---
 
+# Detection Script
+
+[`detections/dns_hunter.py`](detections/dns_hunter.py) is a Python triage script (standard library only) that reads Zeek `dns.log` files, TSV or JSON lines, and prints JSON alerts. It was written after the lab captures, so the screenshots above were not produced by it.
+
+| Alert | Default rule |
+|---|---|
+| NXDOMAIN burst | 10 distinct failed queries from one source within 60 seconds |
+| Long DNS label | A non-terminal label of 45 or more characters |
+| Fast-flux-like | 3 or more IPv4 answers with some TTL of 60 seconds or less |
+
+Try it on the included synthetic log:
+
+```bash
+python3 detections/dns_hunter.py detections/examples/synthetic_dns.log.jsonl
+python3 -m unittest discover -s detections/tests -v
+```
+
+Alerts are triage leads, not proof of malicious activity. See [detections/README.md](detections/README.md) for false positives and limitations.
+
+---
+
 # Incident Response Perspective
 
 Each threat pattern can be investigated using an Incident Response workflow:
@@ -368,6 +390,7 @@ DNS-Threat-Hunter/
 ├── detections/
 │   ├── dns_hunter.py
 │   ├── README.md
+│   ├── examples/
 │   └── tests/
 └── screenshots/
 ```
